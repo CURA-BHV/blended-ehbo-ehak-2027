@@ -1,0 +1,16 @@
+{
+  "name": "Hulproute",
+  "short_name": "Hulproute",
+  "description": "Praktijkopdracht HH EHBO en HH EHAK van CURA BHV",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#002b47",
+  "theme_color": "#002b47",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
