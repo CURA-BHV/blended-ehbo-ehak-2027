@@ -89,6 +89,10 @@ async function schermKlaarzetten(fout = '') {
     await wisAlles();
     sessie = { vertakking: v, groep: kleur, start: Date.now(), inhoud, status: {}, vragen: [] };
     bewaar();
+    // Sfeerbeelden nu ophalen, zodat de service worker ze bewaart voor gebruik zonder internet.
+    for (const naam of new Set(inhoud.opdrachten.map(o => o.beeld).filter(Boolean))) {
+      fetch(`beelden/${encodeURIComponent(naam)}`).catch(() => {});
+    }
     schermOverzicht();
   };
 }
@@ -183,6 +187,7 @@ async function schermOpdracht(id) {
     <main class="inhoud">
       <button class="terug" id="terug">‹ Alle opdrachten</button>
       <article class="kaart opdracht ${o.soort}">
+        ${o.beeld ? `<img class="sfeer" src="beelden/${encodeURIComponent(o.beeld)}" alt="" onerror="this.remove()">` : ''}
         <div class="tags">${tag(o)}</div>
         <h2>${esc(o.naam)}.</h2>
         ${lokaal ? blokLokaal : blokPad}
