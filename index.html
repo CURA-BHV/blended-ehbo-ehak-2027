@@ -17,13 +17,22 @@
 <div id="app"><p class="laden">Hulproute wordt geladen…</p></div>
 <noscript>Hulproute heeft JavaScript nodig.</noscript>
 <script>
-  // Start de app niet (bijvoorbeeld een te oude browser), toon dan uitleg in plaats van eindeloos "laden".
+  // Start de app niet (bijvoorbeeld door een fout of een te oude browser), toon dan uitleg
+  // met de foutmelding in plaats van eindeloos "laden".
+  var fouten = [];
+  window.addEventListener('error', function (e) {
+    var t = e.target && e.target.src ? 'Bestand niet geladen: ' + e.target.src : (e.message || 'onbekende fout') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '');
+    fouten.push(t);
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { fouten.push('Fout: ' + (e.reason && e.reason.message || e.reason)); });
   setTimeout(function () {
     var laden = document.querySelector('#app .laden');
     if (!laden) return;
     var chrome = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
-    laden.innerHTML = 'De app start niet in deze browser.<br>Open de link in <b>Chrome</b> en werk Chrome bij via de Play Store.' +
-      '<br><small>Browser: ' + (chrome ? 'Chrome ' + chrome : navigator.userAgent) + '</small>';
+    var info = document.createElement('small');
+    info.textContent = 'Browser: ' + (chrome ? 'Chrome ' + chrome : navigator.userAgent) + (fouten.length ? ' · ' + fouten.join(' · ') : ' · geen foutmelding');
+    laden.innerHTML = 'De app start niet. Maak een foto van dit scherm en stuur hem naar de maker van de app.<br>';
+    laden.appendChild(info);
   }, 8000);
 </script>
 <script type="module" src="js/app.js"></script>
