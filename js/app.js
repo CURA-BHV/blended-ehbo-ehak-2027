@@ -52,7 +52,10 @@ function tag(o) {
 /* ---------- Tablet klaarzetten ---------- */
 
 async function schermKlaarzetten(fout = '') {
-  let gekozen = VERTAKKINGEN[0].bestand, kleur = GROEPEN[0].naam;
+  // Loopt er al een sessie, dan staan die keuzes klaar en kun je terug naar het groepje.
+  const lopend = sessie && sessie.inhoud ? sessie : null;
+  let gekozen = lopend ? lopend.vertakking.bestand : VERTAKKINGEN[0].bestand;
+  let kleur = lopend ? lopend.groep : GROEPEN[0].naam;
   const knoppenVertakking = ['EHBO', 'EHAK'].map(h => `
     <fieldset><legend>HH ${h}</legend>
       ${VERTAKKINGEN.filter(v => v.herhaling === h).map(v => `
@@ -61,6 +64,7 @@ async function schermKlaarzetten(fout = '') {
   toon(`
     <header class="kop"><div class="balk"></div><h1>Hulproute.</h1><p>Tablet klaarzetten door de instructeur</p></header>
     <main class="inhoud">
+      ${lopend ? `<button class="terug" id="terug">‹ Terug naar groepje ${esc(lopend.groep)}</button>` : ''}
       ${fout ? `<div class="melding fout">${fout}</div>` : ''}
       <section class="kaart"><h2>Welke cursus?</h2><div class="keuzes">${knoppenVertakking}</div></section>
       <section class="kaart"><h2>Welk groepje?</h2>
@@ -70,9 +74,16 @@ async function schermKlaarzetten(fout = '') {
       <button class="knop groot" id="start">Start de Hulproute</button>
       <p class="klein">Alles blijft op deze tablet. Er gaan geen gegevens of foto's naar internet.</p>
     </main>`);
-  document.getElementById('start').onclick = async () => {
+  if (lopend) document.getElementById('terug').onclick = schermOverzicht;
+  document.getElementById('start').onclick = () => {
     gekozen = app.querySelector('input[name=vertakking]:checked').value;
     kleur = app.querySelector('input[name=groep]:checked').value;
+    if (!lopend) return starten();
+    vraagBevestiging('Nieuwe sessie starten?',
+      'Alle opdrachten, antwoorden, vragen en foto\'s van groepje ' + lopend.groep + ' worden van de tablet gewist.',
+      'Ja, opnieuw starten', starten);
+  };
+  async function starten() {
     const v = VERTAKKINGEN.find(x => x.bestand === gekozen);
     let tekst;
     try {
@@ -87,10 +98,12 @@ async function schermKlaarzetten(fout = '') {
       return schermKlaarzetten(`Er staat een fout in <code>inhoud/${gekozen}.md</code>:<ul>${inhoud.fouten.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`);
     }
     await wisAlles();
+    Object.values(fotoUrls).forEach(URL.revokeObjectURL);
+    for (const k in fotoUrls) delete fotoUrls[k];
     sessie = { vertakking: v, groep: kleur, start: Date.now(), inhoud, status: {}, vragen: [] };
     bewaar();
     schermOverzicht();
-  };
+  }
 }
 
 /* ---------- Overzicht van het groepje ---------- */
@@ -140,11 +153,13 @@ function schermOverzicht() {
       <div class="onder">
         <button class="knop alt" id="vraag">Vraag voor de nabespreking${sessie.vragen.length ? ` (${sessie.vragen.length})` : ''}</button>
         <button class="knop stil" id="instructeur">Instructeur</button>
+        <button class="knop stil" id="startscherm">Startscherm</button>
       </div>
     </main>`);
   app.querySelectorAll('.rijknop').forEach(b => (b.onclick = () => schermOpdracht(b.dataset.id)));
   document.getElementById('vraag').onclick = () => schermVragen();
   document.getElementById('instructeur').onclick = () => vraagPin('Eindoverzicht openen', schermEindoverzicht);
+  document.getElementById('startscherm').onclick = () => vraagPin('Naar het startscherm', () => schermKlaarzetten());
 }
 
 /* ---------- Eén opdracht ---------- */
