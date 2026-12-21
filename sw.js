@@ -1,9 +1,10 @@
 // Offline: alles wordt bij de eerste keer openen bewaard. Met internet haalt de app
 // steeds de nieuwste versie op (netwerk eerst), zonder internet gebruikt hij de bewaarde.
-const CACHE = 'hulproute-v2';
+const CACHE = 'hulproute-v3';
 const BESTANDEN = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/inhoud.js', 'js/opslag.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png',
+  'fonts/rokkitt-latin-700.woff2', 'fonts/open-sans-latin.woff2',
   'inhoud/ehak-kinderopvang.md', 'inhoud/ehak-school-bso.md',
   'inhoud/ehbo-kantoor-publiek.md', 'inhoud/ehbo-zorg.md',
   'inhoud/ehbo-productie-techniek-lab.md', 'inhoud/ehbo-kinderen.md',

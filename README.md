@@ -28,11 +28,14 @@ De pincode voor de instructeur staat bovenaan in `js/app.js` (`PINCODE`). Die is
 | `js/opslag.js` | sessie en foto's op de tablet |
 | `js/app.js` | de schermen |
 | `css/app.css` | CURA-huisstijl |
+| `fonts/` | lettertypen Rokkitt en Open Sans (Google Fonts, SIL Open Font License), in de app zelf zodat ze offline werken |
 | `sw.js`, `manifest.webmanifest`, `icons/` | offline en installeerbaar |
 | `.nojekyll` | zorgt dat GitHub Pages de bestanden ongewijzigd doorgeeft (niet weghalen) |
 | `vercel.json` | instellingen voor Vercel (nu niet in gebruik) |
 
 Geen build-stap en geen afhankelijkheden: het zijn gewone bestanden.
+
+**Let op: de tablets van CURA hebben Chrome 81 en kunnen niet bijgewerkt worden.** Gebruik geen JavaScript of CSS van na Chrome 81, zoals `||=`, `??=`, `replaceAll`, `.at()` of `gap` in flexbox (Chrome 84).
 
 ## Werken met branches
 
