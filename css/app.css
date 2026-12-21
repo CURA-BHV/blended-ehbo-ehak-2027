@@ -1,9 +1,13 @@
+/* Lettertypen staan in de app zelf (fonts/), zodat ze ook offline en zonder Google werken. */
+@font-face { font-family: 'Rokkitt'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/rokkitt-latin-700.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 300 800; font-display: swap; src: url('../fonts/open-sans-latin.woff2') format('woff2'); }
+
 /* CURA BHV-huisstijl: navy, rood, geel. Rokkit als webvervanger van Rockwell. */
 :root {
   --navy: #002b47; --red: #ee3244; --yellow: #e7e514; --grey: #e5e7eb;
   --bg: #f2f4f5; --surface: #fff; --fg: #002b47; --muted: #4a6275; --line: #d5dbe0;
   --ok: #1f7a4d; --ok-bg: #dff1e7; --err: #a3172a; --err-bg: #fde2e5;
-  --head: 'Rokkit', 'Rockwell', Georgia, serif; --body: 'Open Sans', system-ui, sans-serif;
+  --head: 'Rokkitt', 'Rockwell', Georgia, serif; --body: 'Open Sans', system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -26,15 +30,15 @@ button, input, textarea { font: inherit; color: inherit; }
 .kop p { margin: 0; color: #d8e3ec; }
 .groepkop { padding-top: calc(env(safe-area-inset-top) + 1rem); }
 .groepkop .balk { background: var(--g); }
-.kopregel { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 600; color: #d8e3ec; }
-.groepnaam { font-family: var(--head); font-size: 1.5rem; color: #fff; display: inline-flex; align-items: center; gap: 10px; }
+.kopregel { display: flex; justify-content: space-between; flex-wrap: wrap; margin: -6px; font-weight: 600; color: #d8e3ec; }
+.groepnaam { font-family: var(--head); font-size: 1.5rem; color: #fff; display: inline-flex; align-items: center; }
 .bol { width: 18px; height: 18px; border-radius: 50%; background: var(--g); border: 2px solid #fff; }
 
 /* Voortgang */
 .voortgang { margin-top: .8rem; }
 .voortgang .rij { display: flex; justify-content: space-between; color: #d8e3ec; margin-bottom: 6px; }
 .voortgang strong { color: #fff; }
-.stippen { display: flex; gap: 6px; flex-wrap: wrap; }
+.stippen { display: flex; flex-wrap: wrap; margin: -3px; }
 .stip { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #8fa6b8; }
 .stip.lok { border-color: var(--red); }
 .stip.bon { border-style: dashed; }
@@ -56,7 +60,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .knop.gevaar { background: transparent; color: var(--err); border-color: var(--err); }
 .knop:disabled { opacity: .45; cursor: not-allowed; }
 .terug { background: none; border: 0; color: var(--fg); font-weight: 700; padding: 6px 0; justify-self: start; cursor: pointer; font-size: 1.05rem; }
-.onder { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.onder { display: flex; flex-wrap: wrap; justify-content: space-between; margin: -6px; }
 .onder .alt { flex: 1 1 260px; }
 
 /* Klaarzetten */
@@ -74,7 +78,7 @@ legend { font-weight: 700; margin-bottom: 6px; }
 
 /* Lijst met opdrachten */
 .lijst { display: grid; gap: 10px; margin-top: 10px; }
-.rijknop { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
+.rijknop { display: flex; align-items: center; width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; cursor: pointer; }
 .rijknop .tekst { flex: 1; display: grid; gap: 2px; min-width: 0; }
 .rijknop b { font-size: 1.08rem; }
 .rijknop small { color: var(--muted); }
@@ -82,7 +86,7 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .vink { width: 34px; height: 34px; flex: none; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-weight: 700; }
 .rijknop.klaar .vink { background: var(--ok); border-color: var(--ok); color: #fff; }
 .rijknop.klaar { opacity: .8; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tags { display: flex; flex-wrap: wrap; margin: -3px; }
 .tag { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 8px; border-radius: 4px; background: var(--yellow); color: var(--navy); }
 .tag.lokaal { background: var(--red); color: #fff; }
 .tag.bonus { background: transparent; color: var(--fg); border: 1.5px dashed var(--fg); }
@@ -116,7 +120,7 @@ textarea:focus, .pin input:focus { outline: none; border-color: var(--fg); }
 dialog.pin { border: 0; border-radius: 12px; padding: 22px; width: min(92vw, 380px); background: var(--surface); color: var(--fg); }
 dialog.pin::backdrop { background: rgb(0 20 35 / .6); }
 dialog.pin form { display: grid; gap: 12px; }
-dialog.pin .rij { display: flex; gap: 10px; justify-content: flex-end; }
+dialog.pin .rij { display: flex; justify-content: flex-end; }
 dialog.pin input { font-size: 1.6rem; letter-spacing: .4em; text-align: center; }
 .foutje { color: var(--err); margin: 0; font-weight: 600; }
 
@@ -128,7 +132,7 @@ dialog.pin input { font-size: 1.6rem; letter-spacing: .4em; text-align: center; 
 .eind { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
 .eind.open { border-left-color: var(--line); }
 .eind p { margin: 0; }
-.eindkop { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.eindkop { display: flex; flex-wrap: wrap; align-items: center; margin: -4px -6px; }
 .eindkop .stand { margin-left: auto; color: var(--muted); font-size: .9rem; }
 .duim { max-height: 240px; }
 .goedantwoord { background: var(--bg); border-radius: 6px; padding: 8px 10px; }
@@ -137,3 +141,12 @@ dialog.pin input { font-size: 1.6rem; letter-spacing: .4em; text-align: center; 
   h1 { font-size: 2.1rem; }
   .kpis strong { font-size: 1.7rem; }
 }
+
+/* Ruimte tussen items in flexbox met marges in plaats van gap: de tablets hebben Chrome 81,
+   en die kent gap in flexbox pas vanaf versie 84. */
+.kopregel > *, .onder > * { margin: 6px; }
+.stippen > *, .tags > * { margin: 3px; }
+.eindkop > * { margin: 4px 6px; }
+.groepnaam .bol { margin-right: 10px; }
+dialog.pin .rij > * + * { margin-left: 10px; }
+.rijknop > * + * { margin-left: 14px; }
