@@ -15,6 +15,7 @@ const SOORTEN = ['lokaal', 'vind', 'scenario'];
 const VELDEN = {
   soort: 'soort', bonus: 'bonus', les: 'les', zoekopdracht: 'zoekopdracht',
   situatie: 'situatie', opdracht: 'opdracht', foto: 'foto', antwoord: 'antwoord',
+  beeld: 'beeld',
 };
 
 export function maakId(titel) {

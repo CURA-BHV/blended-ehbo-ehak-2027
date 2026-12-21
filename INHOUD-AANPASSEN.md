@@ -39,6 +39,7 @@ Elke opdracht ziet er zo uit:
 - **Bonus** is `ja` of `nee`.
 - **Les** is het nummer van de les in de e-learning (1 t/m 4).
 - **Antwoord** zien de cursisten niet. Het staat in het eindoverzicht voor de instructeur.
+- **Beeld** (mag ontbreken) is de bestandsnaam van een sfeerbeeld in de map `beelden/`. Hoe je die maakt staat in [BEELDEN.md](BEELDEN.md).
 
 Pas alleen de tekst **na** de dubbele punt aan. Laat `##`, `-` en de woorden vóór de dubbele punt staan.
 

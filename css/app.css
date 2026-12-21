@@ -89,6 +89,7 @@ legend { font-weight: 700; margin-bottom: 6px; }
 
 /* Opdracht */
 .opdracht h2 { font-size: 2rem; }
+.sfeer { width: calc(100% + 40px); margin: -20px -20px 4px; aspect-ratio: 16 / 9; max-height: 240px; object-fit: cover; border-radius: 10px 10px 0 0; background: var(--line); }
 .zoek { background: var(--yellow); color: var(--navy); border-radius: 8px; padding: 14px 16px; font-weight: 600; font-size: 1.1rem; }
 .zoek .label { color: var(--navy); }
 .velden { margin: 0; display: grid; gap: 4px; }
