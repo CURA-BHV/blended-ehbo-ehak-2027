@@ -15,10 +15,10 @@ const app = document.getElementById('app');
 let sessie = laadSessie();
 const fotoUrls = {};
 
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tijd = t => new Date(t).toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 const groep = () => GROEPEN.find(g => g.naam === sessie.groep) || GROEPEN[0];
-const status = id => (sessie.status[id] ||= {});
+const status = id => sessie.status[id] || (sessie.status[id] = {});
 const isKlaar = o => (o.soort === 'lokaal' ? !!status(o.id).afgetekend : !!status(o.id).klaar);
 const bewaar = () => bewaarSessie(sessie);
 

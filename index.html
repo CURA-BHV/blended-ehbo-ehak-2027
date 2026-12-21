@@ -16,6 +16,16 @@
 <body>
 <div id="app"><p class="laden">Hulproute wordt geladen…</p></div>
 <noscript>Hulproute heeft JavaScript nodig.</noscript>
+<script>
+  // Start de app niet (bijvoorbeeld een te oude browser), toon dan uitleg in plaats van eindeloos "laden".
+  setTimeout(function () {
+    var laden = document.querySelector('#app .laden');
+    if (!laden) return;
+    var chrome = (navigator.userAgent.match(/Chrome\/(\d+)/) || [])[1];
+    laden.innerHTML = 'De app start niet in deze browser.<br>Open de link in <b>Chrome</b> en werk Chrome bij via de Play Store.' +
+      '<br><small>Browser: ' + (chrome ? 'Chrome ' + chrome : navigator.userAgent) + '</small>';
+  }, 8000);
+</script>
 <script type="module" src="js/app.js"></script>
 </body>
 </html>
