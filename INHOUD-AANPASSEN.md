@@ -65,7 +65,7 @@ Klopt het niet? Klik bij het bestand op de drie puntjes en **Edit file**. Pas aa
 
 ## Live zetten
 
-Laat Liza weten dat je voorstel klaar is. Zij kijkt mee en klikt op **Merge**. Binnen een paar minuten staat de wijziging live op https://cura-bhv.github.io/hulproute-app/. Open die link en kies de vertakking: staat er een fout in een opdracht, dan meldt de app dat meteen. De tablets halen de nieuwe versie op zodra ze verbinding hebben en de app opnieuw openen.
+Laat Liza weten dat je voorstel klaar is. Zij kijkt mee en klikt op **Merge**. Binnen een paar minuten staat de wijziging live op https://cura-bhv.github.io/blended-ehbo-ehak-2027/. Open die link en kies de vertakking: staat er een fout in een opdracht, dan meldt de app dat meteen. De tablets halen de nieuwe versie op zodra ze verbinding hebben en de app opnieuw openen.
 
 ## Meerdere opdrachten tegelijk
 

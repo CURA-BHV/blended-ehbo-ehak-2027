@@ -36,7 +36,7 @@ Geen build-stap en geen afhankelijkheden: het zijn gewone bestanden.
 
 ## Werken met branches
 
-- `main` is de live versie, via GitHub Pages: https://cura-bhv.github.io/hulproute-app/
+- `main` is de live versie, via GitHub Pages: https://cura-bhv.github.io/blended-ehbo-ehak-2027/
 - Werk altijd op een eigen branch (`roos/...`, `liza/...`) en open een pull request naar `main`.
 - Er is geen testlink per pull request. Lees de wijziging na in *Files changed* en controleer hem na samenvoegen live, op een tablet als het kan.
 - Na samenvoegen staat de wijziging binnen een paar minuten live (zie het tabblad *Actions* van de repo).
